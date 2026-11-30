@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -123,11 +123,11 @@ body {
 </head>
 <body>
 
-<main class="page he" id="view-he" lang="he" dir="rtl">
+<main class="page he" id="view-he" lang="he" dir="rtl" hidden>
   <a class="lang" href="#en" data-go="en" dir="ltr" lang="en">English</a>
   <div class="logo-wrap"><img class="logo" src="logo.png" alt="She Played Them All"></div>
   <h1 class="name">הנוכלת</h1>
-  <p class="sub">סדרת מיקרו דרמה</p>
+  <p class="sub">סדרת מיקרו דרמה חדשה של ארי עדי כהן</p>
   <div class="rule"><span>איפה צופים</span></div>
   <nav class="tiles" aria-label="איפה צופים">
     <a class="tile wide primary" href="https://youtube.com/@adic1986?si=NvC0T6KsYwBds1YA" id="he-youtube" rel="noopener">
@@ -143,13 +143,13 @@ body {
       <span class="tname">אינסטגרם</span>
     </a>
   </nav>
-  <p class="foot">הנוכלת · 2026</p>
+  <p class="foot">הנוכלת · 2026<br>© כל הזכויות שמורות לארי עדי כהן</p>
 </main>
 
-<main class="page en" id="view-en" lang="en" dir="ltr" hidden>
+<main class="page en" id="view-en" lang="en" dir="ltr">
   <a class="lang" href="#he" data-go="he" dir="rtl" lang="he" style="align-self:flex-end">עברית</a>
   <div class="logo-wrap"><img class="logo" src="logo.png" alt="She Played Them All"></div>
-  <p class="sub" style="margin-top:14px">A micro drama series</p>
+  <p class="sub" style="margin-top:14px">A new micro drama series by Ari Adi Cohen</p>
   <div class="rule"><span>Where to watch</span></div>
   <nav class="tiles" aria-label="Where to watch">
     <a class="tile wide primary" href="https://youtube.com/@adic1986?si=NvC0T6KsYwBds1YA" id="en-youtube" rel="noopener">
@@ -165,16 +165,18 @@ body {
       <span class="tname">Instagram</span>
     </a>
   </nav>
-  <p class="foot">She Played Them All · 2026</p>
+  <p class="foot">She Played Them All · 2026<br>© Ari Adi Cohen. All rights reserved.</p>
 </main>
 
 <script>
   var he = document.getElementById('view-he');
   var en = document.getElementById('view-en');
   function show() {
-    var isEn = location.hash === '#en';
+    var isEn = location.hash !== '#he';
     en.hidden = !isEn;
     he.hidden = isEn;
+    document.documentElement.lang = isEn ? 'en' : 'he';
+    document.documentElement.dir = isEn ? 'ltr' : 'rtl';
     document.title = isEn ? 'She Played Them All' : 'הנוכלת';
     window.scrollTo(0, 0);
   }
